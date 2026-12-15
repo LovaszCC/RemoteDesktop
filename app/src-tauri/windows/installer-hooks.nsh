@@ -23,7 +23,9 @@
       ExecWait '$R0 /S'
     ${EndIf}
     DeleteRegKey HKCU "${UNINSTKEY}"
-    DeleteRegKey HKCU "${MANUPRODUCTKEY}"
+    ; Only the old install dir: the installer keeps its language under the same key.
+    DeleteRegValue HKCU "${MANUPRODUCTKEY}" ""
+    DeleteRegKey /ifempty HKCU "${MANUPRODUCTKEY}"
     DeleteRegKey /ifempty HKCU "${MANUKEY}"
   ${EndIf}
 !macroend
