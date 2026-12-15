@@ -60,8 +60,9 @@
         <Button
           variant="primary"
           onclick={() => void (phase.update ? store.install() : store.checkManually())}
-          >{t('Try again')}</Button
         >
+          {t('Try again')}
+        </Button>
       {:else if phase.kind === 'installing' || phase.kind === 'checking'}
         <Button onclick={close}>{t('Hide')}</Button>
       {:else}

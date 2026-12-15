@@ -180,9 +180,9 @@
         onclick={() => activate(index)}
         onkeydown={() => {}}
       >
-        <span class="check"
-          >{#if item.checked}<Check size={12} />{/if}</span
-        >
+        <span class="check">
+          {#if item.checked}<Check size={12} />{/if}
+        </span>
         {#if item.icon}<item.icon size={14} />{/if}
         <span class="label">{item.label}</span>
         {#if item.shortcut}<span class="shortcut">{item.shortcut}</span>{/if}

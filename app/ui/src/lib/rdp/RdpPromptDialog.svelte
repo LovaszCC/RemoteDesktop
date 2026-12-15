@@ -82,8 +82,10 @@
         <Button onclick={() => void prompts.answerCertificate('acceptOnce')}>{t('Just this time')}</Button>
         <Button
           variant={prompt.changed || prompt.nameMismatch ? 'destructive' : 'primary'}
-          onclick={() => void prompts.answerCertificate('acceptPermanently')}>{t('Accept')}</Button
+          onclick={() => void prompts.answerCertificate('acceptPermanently')}
         >
+          {t('Accept')}
+        </Button>
       {/snippet}
     </Modal>
   {/key}

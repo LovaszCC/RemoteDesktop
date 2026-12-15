@@ -203,9 +203,9 @@
         </FormRow>
       {/if}
       <FormRow label={t('URL')}>
-        <span class="readonly url"
-          >{webUrlPreview(connection.webScheme, entryHost, connection.port, connection.webPath)}</span
-        >
+        <span class="readonly url">
+          {webUrlPreview(connection.webScheme, entryHost, connection.port, connection.webPath)}
+        </span>
       </FormRow>
       <FormRow label={t('Browser')}>
         <Select
@@ -274,9 +274,9 @@
           <span class="readonly">{credential.hasPassword ? MASKED : EMPTY}</span>
         </FormRow>
         {#if ssh}
-          <FormRow label={t('SSH key')}
-            ><span class="readonly">{credential.sshKeyPath ?? EMPTY}</span></FormRow
-          >
+          <FormRow label={t('SSH key')}>
+            <span class="readonly">{credential.sshKeyPath ?? EMPTY}</span>
+          </FormRow>
         {/if}
       {:else}
         <FormRow label={t('Username')} for={id('user')}>
@@ -310,9 +310,9 @@
 
   <div class="connection-actions">
     <Button disabled={isDefault} onclick={onsetdefault}>{t('Set as default')}</Button>
-    <Button variant="destructive" disabled={!canremove} onclick={onremove}
-      >{t('Remove this connection')}</Button
-    >
+    <Button variant="destructive" disabled={!canremove} onclick={onremove}>
+      {t('Remove this connection')}
+    </Button>
   </div>
 </div>
 

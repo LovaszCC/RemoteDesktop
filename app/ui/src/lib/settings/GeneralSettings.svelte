@@ -297,9 +297,9 @@
       />
     </div>
     <div class="row inline">
-      <Button disabled={!app.isUnlocked} onclick={() => void perform(() => app.lock())}
-        >{t('Lock now')}</Button
-      >
+      <Button disabled={!app.isUnlocked} onclick={() => void perform(() => app.lock())}>
+        {t('Lock now')}
+      </Button>
     </div>
   </FormSection>
 
@@ -342,11 +342,11 @@
           'For ISO keyboards, where Windows otherwise types í for 0 with a Hungarian layout. Applies to new sessions.',
         )}
         {#if values && values.swapIsoKeys === null}
-          <span data-testid="iso-swap-auto"
-            >{values.isoKeyboard
+          <span data-testid="iso-swap-auto">
+            {values.isoKeyboard
               ? t('Automatic: on, this Mac has an ISO keyboard.')
-              : t('Automatic: off, no ISO keyboard found.')}</span
-          >
+              : t('Automatic: off, no ISO keyboard found.')}
+          </span>
         {/if}
       </p>
     {/if}

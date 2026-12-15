@@ -135,8 +135,9 @@
       <TriangleAlert size={28} />
       <strong>{t("Can't connect")}</strong>
       <span class="detail selectable">{connectFailure(status)}</span>
-      {#if connectFailure(status) !== status.error}<span class="detail small selectable">{status.error}</span
-        >{/if}
+      {#if connectFailure(status) !== status.error}<span class="detail small selectable">
+          {status.error}
+        </span>{/if}
       <Button variant="primary" onclick={() => void store.reconnect()}>{t('Retry')}</Button>
     </div>
   {:else}
