@@ -64,8 +64,10 @@ Grab the file for your system from the
 notarized by Apple, so the first time macOS will stop it: open it once, then go to *System Settings →
 Privacy & Security* and click **Open Anyway**.
 
-**🪟 Windows** — run the `-setup.exe`. It installs just for you, no admin rights needed. The installer
-isn't signed, so if SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway**.
+**🪟 Windows** — run the `-setup.exe`. It installs into *Program Files* for every user on the PC, so
+Windows asks for admin rights (updates do too). An older per-user install is removed on the way; your data
+stays. The installer isn't signed, so if SmartScreen says *"Windows protected your PC"*, click **More info →
+Run anyway**.
 
 **🐧 Linux** — pick whichever suits your distro:
 
