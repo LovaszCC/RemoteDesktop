@@ -2,7 +2,7 @@
 # working set of the app and its child processes (WebView2), then stops it.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 -Exe "<path to .exe>" [-Seconds 15]
-#   powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 -Installer "<setup.exe>"   # installs per user first
+#   powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 -Installer "<setup.exe>"   # installs first (admin)
 param(
     [string]$Exe,
     [string]$Installer,
@@ -11,10 +11,15 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if ($Installer) {
-    Start-Process -FilePath $Installer -ArgumentList '/S' -Wait
-    $dir = Join-Path $env:LOCALAPPDATA 'RemoteDesktop'
-    $found = Get-ChildItem $dir -Filter *.exe | Where-Object { $_.Name -notmatch 'uninstall' } | Select-Object -First 1
-    if (-not $found) { Write-Output "::error::nothing installed in $dir"; Get-ChildItem $env:LOCALAPPDATA; exit 1 }
+    # Per machine (Program Files, HKLM): needs an elevated shell, which GitHub's runners are.
+    $setup = Start-Process -FilePath $Installer -ArgumentList '/S' -Wait -PassThru
+    if ($setup.ExitCode -ne 0) { Write-Output "::error::installer exited with $($setup.ExitCode)"; exit 1 }
+    $key = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\RemoteDesktop'
+    $dir = (Get-ItemProperty -Path $key -Name InstallLocation -ErrorAction SilentlyContinue).InstallLocation
+    if ($dir) { $dir = $dir.Trim('"') } else { $dir = Join-Path $env:ProgramFiles 'RemoteDesktop' }
+    $found = Get-ChildItem $dir -Filter *.exe -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notmatch 'uninstall' } | Select-Object -First 1
+    if (-not $found) { Write-Output "::error::nothing installed in $dir"; Get-ChildItem $env:ProgramFiles; exit 1 }
     $Exe = $found.FullName
 }
 if (-not $Exe) { Write-Output 'usage: smoke-test.ps1 -Exe <path> | -Installer <setup.exe>'; exit 2 }

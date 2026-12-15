@@ -1,4 +1,4 @@
-# Windows release build: the per-user NSIS installer (x64) in dist\release\<version>\.
+# Windows release build: the per-machine NSIS installer (x64) in dist\release\<version>\.
 # Run it on Windows (Visual Studio Build Tools with the C++ workload, Strawberry Perl, rustup, Node 26,
 # pnpm 12, git); FreeRDP is built the first time (scripts/build-freerdp.ps1).
 #
