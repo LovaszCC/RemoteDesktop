@@ -269,7 +269,7 @@ jobs:
           scripts/smoke-test.sh "$exe" 15
           hdiutil detach "$mount"
 
-      - name: Smoke test (Windows, installed per user)
+      - name: Smoke test (Windows, installed per machine)
         if: runner.os == 'Windows'
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 \
