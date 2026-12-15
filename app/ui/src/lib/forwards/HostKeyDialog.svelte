@@ -66,9 +66,9 @@
         </dl>
         {#snippet footer()}
           <Button onclick={() => void store.answer(false)}>{t('Reject')}</Button>
-          <Button variant="primary" onclick={() => void store.answer(true)}
-            >{acceptLabel ?? t('Accept and Start')}</Button
-          >
+          <Button variant="primary" onclick={() => void store.answer(true)}>
+            {acceptLabel ?? t('Accept and Start')}
+          </Button>
         {/snippet}
       </Modal>
     {/if}

@@ -1,7 +1,7 @@
 {
   "name": "rd-ui",
   "private": true,
-  "version": "1.6.13",
+  "version": "1.6.14",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,8 +13,8 @@
     "tauri": "cd .. && tauri"
   },
   "dependencies": {
-    "@lucide/svelte": "1.57.0",
-    "@tauri-apps/api": "2.12.4",
+    "@lucide/svelte": "1.91.0",
+    "@tauri-apps/api": "2.13.0",
     "@xterm/addon-fit": "0.11.0",
     "@xterm/addon-unicode11": "0.9.0",
     "@xterm/addon-web-links": "0.12.0",
@@ -23,20 +23,20 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
-    "@tauri-apps/cli": "2.12.3",
-    "@tsconfig/svelte": "5.0.8",
-    "eslint": "10.12.0",
-    "eslint-plugin-svelte": "3.23.1",
-    "globals": "17.13.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tauri-apps/cli": "2.13.1",
+    "@tsconfig/svelte": "5.0.9",
+    "eslint": "10.17.0",
+    "eslint-plugin-svelte": "3.24.1",
+    "globals": "17.15.0",
     "jsdom": "30.1.3",
-    "prettier": "3.9.10",
-    "prettier-plugin-svelte": "4.1.1",
-    "svelte": "5.57.2",
-    "svelte-check": "4.7.6",
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "4.2.0",
+    "svelte": "5.61.0",
+    "svelte-check": "4.8.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.71.2",
-    "vite": "8.3.4",
-    "vitest": "5.0.5"
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
   }
 }

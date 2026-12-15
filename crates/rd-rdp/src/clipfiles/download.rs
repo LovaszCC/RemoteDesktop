@@ -651,7 +651,7 @@ mod tests {
             modified
         );
         #[cfg(target_os = "macos")]
-        assert!(rustix::fs::getxattr(&hello_path, "com.apple.quarantine", &mut [0u8; 0][..]).unwrap() > 0);
+        assert!(rustix::fs::getxattr_query(&hello_path, "com.apple.quarantine").unwrap() > 0);
         #[cfg(windows)]
         assert!(
             std::fs::read_to_string(format!("{}:Zone.Identifier", hello_path.display()))

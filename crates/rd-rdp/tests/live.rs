@@ -358,7 +358,7 @@ fn check_file_clipboard(session: &RdpSession, recorder: &Recorder, container: &s
     assert!(age < Duration::from_secs(600), "stamped {age:?} ago");
     #[cfg(target_os = "macos")]
     assert!(
-        rustix::fs::getxattr(big.as_path(), "com.apple.quarantine", &mut [0u8; 0][..]).unwrap() > 0,
+        rustix::fs::getxattr_query(big.as_path(), "com.apple.quarantine").unwrap() > 0,
         "quarantined"
     );
     assert!(session.is_connected());

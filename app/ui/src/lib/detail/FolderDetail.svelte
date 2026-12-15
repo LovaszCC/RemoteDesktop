@@ -26,9 +26,9 @@
         {t('New %@', typeName(type))}
       </Button>
     {/each}
-    <Button disabled={deps.readOnly} onclick={() => deps.actions.renameFolder(folder.id)}
-      >{t('Rename')}</Button
-    >
+    <Button disabled={deps.readOnly} onclick={() => deps.actions.renameFolder(folder.id)}>
+      {t('Rename')}
+    </Button>
   </div>
 </div>
 

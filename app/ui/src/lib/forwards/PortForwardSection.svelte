@@ -102,13 +102,14 @@
       </span>
       <span class="text">
         <span class="name">
-          {forwardName(forward)}{#if several}<span class="via">{` · ${labelOf(forward.connectionId)}`}</span
-            >{/if}
+          {forwardName(forward)}{#if several}<span class="via">
+              {` · ${labelOf(forward.connectionId)}`}
+            </span>{/if}
         </span>
         <span class="muted selectable">{address} → {forwardDestination(forward)}</span>
-        {#if failure}<span class="error selectable" title={status?.state === 'failed' ? status.error : ''}
-            >{failure}</span
-          >{/if}
+        {#if failure}<span class="error selectable" title={status?.state === 'failed' ? status.error : ''}>
+            {failure}
+          </span>{/if}
       </span>
       <span class="buttons">
         {#if isRunning(status)}

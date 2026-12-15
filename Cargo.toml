@@ -5,7 +5,7 @@ members = ["crates/*", "app/src-tauri"]
 exclude = ["crates/rd-core/fuzz"]
 
 [workspace.package]
-version = "1.6.13"
+version = "1.6.14"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -22,12 +22,12 @@ rd-update = { path = "crates/rd-update" }
 rd-serial = { path = "crates/rd-serial" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tauri = "2.12"
-tauri-build = "2.7"
-tauri-plugin-dialog = "2.8"
+tauri = "2.13"
+tauri-build = "2.8"
+tauri-plugin-dialog = "2.9"
 tauri-plugin-opener = "2.7"
 tauri-plugin-single-instance = "2.5"
-tauri-plugin-updater = { version = "2.13", default-features = false, features = ["rustls-tls", "zip"] }
+tauri-plugin-updater = { version = "2.14", default-features = false, features = ["rustls-tls", "zip"] }
 arboard = { version = "3.7", default-features = false }
 ssh-key = { version = "0.6", features = ["encryption"] }
 thiserror = "2"
@@ -49,7 +49,7 @@ sysinfo = { version = "0.39", default-features = false, features = ["system"] }
 hostname = "0.4"
 getrandom = "0.4"
 tempfile = "3.27"
-rustix = { version = "1.1", default-features = false, features = ["std", "fs"] }
+rustix = { version = "1.1.6", default-features = false, features = ["std", "fs"] }
 quick-xml = "0.42"
 dirs = "7.0"
 plist = "1.10"

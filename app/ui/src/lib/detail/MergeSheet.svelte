@@ -66,9 +66,9 @@
             <span class="muted">{entry.host}</span>
             {#if entry.folderPath}<span class="muted">· {entry.folderPath}</span>{/if}
             {#if hostDiffers && target}
-              <span class="warning"
-                ><TriangleAlert size={12} />{t('its connections will use %@', target.host)}</span
-              >
+              <span class="warning">
+                <TriangleAlert size={12} />{t('its connections will use %@', target.host)}
+              </span>
             {/if}
           </label>
         </li>
@@ -79,9 +79,9 @@
   </div>
   {#snippet footer()}
     <Button onclick={onclose}>{t('Cancel')}</Button>
-    <Button variant="primary" disabled={picked.size === 0} onclick={merge}
-      >{t('Merge %lld', picked.size)}</Button
-    >
+    <Button variant="primary" disabled={picked.size === 0} onclick={merge}>
+      {t('Merge %lld', picked.size)}
+    </Button>
   {/snippet}
 </Modal>
 

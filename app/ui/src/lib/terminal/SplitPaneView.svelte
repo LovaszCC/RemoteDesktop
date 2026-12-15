@@ -71,9 +71,9 @@
       <ConnectionIcon type={connection?.type ?? 'ssh'} size={13} />
       <span class="title" class:strong={focused}>{session.title}</span>
       {#if session.root}
-        <span class="root" title={t('Root: commands run with full privileges')}
-          ><TriangleAlert size={13} /></span
-        >
+        <span class="root" title={t('Root: commands run with full privileges')}>
+          <TriangleAlert size={13} />
+        </span>
       {/if}
       {#if broadcasting}<span class="badge">{t('BROADCAST')}</span>{/if}
       {#if recording !== 'idle'}
@@ -88,9 +88,9 @@
         title={t('Copies the output of the next command you enter to the clipboard (%@)', recordHint)}
         onclick={() => void sessions.toggleRecording(pane.id)}
       >
-        {#if recording === 'idle'}<CircleDot size={13} />{:else}<span class="red"
-            ><CircleStop size={13} /></span
-          >{/if}
+        {#if recording === 'idle'}<CircleDot size={13} />{:else}<span class="red">
+            <CircleStop size={13} />
+          </span>{/if}
       </button>
       <button
         type="button"

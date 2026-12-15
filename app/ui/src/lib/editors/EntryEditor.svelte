@@ -325,9 +325,9 @@
               <div class="vpn-problem">
                 <span>{vpnProblem.message}</span>
                 {#if vpnProblem.code === 'vpnNotPaired' || vpnProblem.code === 'vpnNotRunning'}
-                  <Button onclick={() => settingsWindow.open('vpn')}
-                    >{vpnText(t('Pair with MacVPN…'), deps.platform)}</Button
-                  >
+                  <Button onclick={() => settingsWindow.open('vpn')}>
+                    {vpnText(t('Pair with MacVPN…'), deps.platform)}
+                  </Button>
                 {/if}
               </div>
             </FormRow>

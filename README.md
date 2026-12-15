@@ -64,8 +64,33 @@ Grab the file for your system from the
 notarized by Apple, so the first time macOS will stop it: open it once, then go to *System Settings →
 Privacy & Security* and click **Open Anyway**.
 
-**🪟 Windows** — run the `-setup.exe`. It installs just for you, no admin rights needed. The installer
-isn't signed, so if SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway**.
+**🪟 Windows** — run the `-setup.exe`. It installs into *Program Files* for every user on the PC, so
+Windows asks for admin rights (updates do too). An older per-user install is removed on the way; your data
+stays. The installer isn't signed, so if SmartScreen says *"Windows protected your PC"*, click **More info →
+Run anyway**.
+
+<details>
+<summary><b>Silent install on Windows</b> (scripts, Intune, GPO, PDQ…)</summary>
+
+Run the installer elevated (as admin or SYSTEM) with `/S`: no window, no questions.
+
+```powershell
+RemoteDesktop_<version>_windows_x64-setup.exe /S
+```
+
+| Flag | Effect |
+|---|---|
+| `/S` | silent install (an install already there is upgraded in place) |
+| `/D=C:\Path\RemoteDesktop` | other folder than `C:\Program Files\RemoteDesktop`; must be the **last** flag, unquoted |
+| `/NS` | no Start menu and desktop shortcut |
+| `/R` | start the app when done |
+
+Silent uninstall: `"C:\Program Files\RemoteDesktop\uninstall.exe" /S` (the app's data is kept). The exit
+code is `0` on success. A silent install refuses to downgrade: uninstall first to go back to an older
+version. Run as SYSTEM, the installer can't see a per-user copy (1.6.13 or older) of a signed-in user;
+remove that one from the user's session with `"%LOCALAPPDATA%\RemoteDesktop\uninstall.exe" /S`.
+
+</details>
 
 **🐧 Linux** — pick whichever suits your distro:
 

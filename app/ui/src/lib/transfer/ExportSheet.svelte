@@ -150,14 +150,18 @@
         onclick={() => {
           exporter.setEntries(allEntries, true);
           exporter.setCredentials(allCredentials, true);
-        }}>{t('Select all')}</Button
+        }}
       >
+        {t('Select all')}
+      </Button>
       <Button
         onclick={() => {
           exporter.setEntries(allEntries, false);
           exporter.setCredentials(allCredentials, false);
-        }}>{t('Select none')}</Button
+        }}
       >
+        {t('Select none')}
+      </Button>
       <span class="spacer"></span>
       <Button onclick={() => exporter.close()}>{t('Cancel')}</Button>
       <Button
